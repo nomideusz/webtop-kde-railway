@@ -1,4 +1,4 @@
-FROM linuxserver/webtop:ubuntu-kde-2cb25acc-ls193
+FROM linuxserver/webtop:ubuntu-kde-0491be6a-ls195
 
 # MAX_RES capped the Xvfb screen on older X11 bases; this Wayland base ignores it.
 # 15-small-plan-resolution locks the desktop at 1920x1080 instead: under 1600 MiB, since a 4K
