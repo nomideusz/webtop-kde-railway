@@ -32,7 +32,7 @@ Notes and limits:
 
 - Keep the login strong: the password gate is the whole security model for a desktop with sudo.
 - Only `/config` (the home directory) persists. Packages installed with `apt` live outside it and are gone after a redeploy; reinstall them or keep a setup script in your home.
-- Rendering is CPU-based (no GPU on Railway). Fine for desktop apps and light video; not for 3D or heavy media work.
+- Rendering is CPU-based (no GPU on Railway). Fine for desktop apps and light video; not for 3D or heavy media work. To save memory, Plasma draws with Qt's software renderer and window effects and animations are off; turn effects back on in System Settings > Window Management > Desktop Effects.
 - Needs at least 1 GB of memory. On the 0.5 GB Free plan the service shows a page saying so instead of starting a desktop that would keep restarting. Give it 2 GB if you run a browser or an IDE inside.
 - Under 1.6 GB of memory the desktop is locked at 1920x1080 and scaled to your window, because a 4K window ran KDE out of memory at 1 GB. With 2 GB or more it resizes to your browser window. Set `SELKIES_MANUAL_WIDTH` and `SELKIES_MANUAL_HEIGHT` to choose the size yourself.
 - No Docker daemon inside the desktop.
