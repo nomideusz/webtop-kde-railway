@@ -1,5 +1,15 @@
 FROM linuxserver/webtop:ubuntu-kde-d860599b-ls198
 
+# Force a new apt layer for the Chromium security release. Keep the image launcher
+# when the package reinstalls its own copy. Fail if the mirror is still behind.
+ARG CHROMIUM_MIN=156.0.8078.159-1xtradeb1.2604.1
+RUN apt-get update \
+ && apt-get install -y --only-upgrade chromium chromium-common chromium-l10n \
+ && rm -rf /var/lib/apt/lists/* \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' chromium)" ge "$CHROMIUM_MIN" \
+ && mv /usr/bin/chromium /usr/bin/chromium-browser \
+ && sed -i 's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' /usr/share/applications/chromium.desktop
+
 # MAX_RES capped the Xvfb screen on older X11 bases; this Wayland base ignores it.
 # 15-small-plan-resolution locks the desktop at 1920x1080 instead: under 1600 MiB, since a 4K
 # window ran KDE out of memory on the 1 GB Trial plan.
